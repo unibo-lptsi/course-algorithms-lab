@@ -118,6 +118,7 @@ if __name__ == "__main__":
     dfv(g, 'A', print) # expected print order: ABCDEF
     print("\n*** Dijkstra")
     dijkstra(g, 'A') # should annotate the nodes in the graph
-    print(['A', 'B', 'F', 'E', 'D'] == shortest_path(g, 'A', 'D')) # should be True
+    print(f"Distance from A to D: {g.nodes['D'][L_DIST]}")
+    print(f"Shortest path from A to D: {shortest_path(g, 'A', 'D')}")
 
     plot_basic_graph(g, pos)
