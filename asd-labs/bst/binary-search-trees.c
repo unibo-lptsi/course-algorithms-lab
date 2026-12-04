@@ -167,7 +167,7 @@ BSTree bst_delete(BSTree tree, TInfo info) {
         if (tree->left != NULL && tree->right != NULL) {
             BSTree min = bst_search_min(tree->right);
             tree->info = min->info;
-            tree->right = bst_delete(min->right, min->info);
+            tree->right = bst_delete(tree->right, min->info);
             return tree;
         } else if(tree->left == NULL && tree->right == NULL) {
             bst_node_destroy(tree);
@@ -259,6 +259,7 @@ void test() {
     printf("The tree has %d leaves.\n", bst_count_leaves(t2));
     printf("The tree has sum %d.\n", bst_sum(t2));
     puts("");
+    bst_destroy(t2);
 }
 
 int main() {
